@@ -120,6 +120,7 @@
           nixos-hardware.nixosModules.common-gpu-amd
           nixos-hardware.nixosModules.common-pc-laptop
           nixos-hardware.nixosModules.common-pc-laptop-ssd
+          nix-flatpak.nixosModules.nix-flatpak
           ./hosts/CY13.nix
           home-manager.nixosModules.home-manager {
             home-manager.useGlobalPkgs = true;
