@@ -33,6 +33,7 @@ in {
     #"niri.nix"
     "applications.nix"
     "steam.nix"
+    "flatpak/CY13.nix"
   ];
 
   boot.kernelModules = [ "snd_pci_acp3x" "snd_soc_acp_rt5682_mach" ];

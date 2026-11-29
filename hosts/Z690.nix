@@ -38,7 +38,7 @@ in {
 #    "nixarchy.nix"
     "applications.nix"
     "nixflix.nix"
-    "flatpak.nix"
+    "flatpak/Z690.nix"
 #    "freenet.nix"
     "steam.nix"
     "QPlus-share.nix"
