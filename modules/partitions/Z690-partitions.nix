@@ -72,7 +72,6 @@
     ];
   };
 
-
   fileSystems."/mnt/RAID" =
   { device = "/dev/disk/by-label/SSDRAID";
     fsType = "ext4";
