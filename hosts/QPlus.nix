@@ -18,7 +18,7 @@ in {
     "kexec.nix"
     "swap.nix"
     "locale.nix"
-    "networking.nix"
+    "Qnetworking.nix"
     "pihole.nix"
     "docker/docker.nix"
     "transmission-remote.nix"
