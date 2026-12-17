@@ -4,6 +4,7 @@
   lib,
   config,
   pkgs,
+  pkgs-unstable,
   ...
 }: {
   # You can import other home-manager modules here
@@ -30,10 +31,11 @@
   # Add stuff for your user as you see fit:
   home.packages = with pkgs; [
     #gnomeExtensions.gjs-osk
-    discord
+    pkgs-unstable.discord
     qbittorrent
     vlc
   ];
+
   programs = {
     neovim.enable = true;
     pyradio.enable = true;

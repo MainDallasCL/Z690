@@ -89,7 +89,7 @@
     nixosConfigurations = {
       Z690 = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        specialArgs = { inherit inputs pkgs-unstable; } // userArgs;
+        specialArgs = { inherit inputs; } // userArgs;
         modules = [
           {
             nixpkgs.overlays = [
@@ -107,7 +107,7 @@
           home-manager.nixosModules.home-manager {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = { inherit inputs; } // userArgs;
+            home-manager.extraSpecialArgs = { inherit inputs pkgs-unstable; } // userArgs;
             home-manager.users.dallas = import ./home-manager/hosts/Z690.nix;
           }
         ];
@@ -131,7 +131,7 @@
           home-manager.nixosModules.home-manager {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = { inherit inputs; } // userArgs;
+            home-manager.extraSpecialArgs = { inherit inputs pkgs-unstable; } // userArgs;
             home-manager.users.dallas = import ./home-manager/hosts/CY13.nix;
           }
         ];
