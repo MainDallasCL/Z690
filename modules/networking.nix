@@ -21,7 +21,7 @@
     enable = true;
     settings = {
       listen_addresses = [ "127.0.0.1:53" "[::1]:53" ];
-      ipv6_resolvers = true;
+      ipv6_servers = true;
       require_dnssec = true;
       # Leave server_names unset to let dnscrypt-proxy auto-rank fast public resolvers,
       # or specify e.g. [ "cloudflare" "quad9-dnscrypt-ip4-filter-pri" ]

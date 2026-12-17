@@ -31,7 +31,7 @@
   # Add stuff for your user as you see fit:
   home.packages = with pkgs; [
     #gnomeExtensions.gjs-osk
-    discord
+    pkgs-unstable.discord
     qbittorrent
     vlc
   ];

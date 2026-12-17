@@ -4,6 +4,7 @@
   inputs = {
     # Nixpkgs
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     # Home manager
     home-manager.url = "github:nix-community/home-manager/release-26.11";
@@ -70,6 +71,7 @@
   outputs = {
     self,
     nixpkgs,
+    nixpkgs-unstable,
     home-manager,
     nix-cachyos-kernel,
     nixos-hardware,
@@ -79,11 +81,15 @@
     ...
   } @ inputs: let
     userArgs = import ./specialArgs.nix;
+    pkgs-unstable = import nixpkgs-unstable {
+        system = "x86_64-linux";
+        config.allowUnfree = true;  # Discord is unfree
+    };
   in {
     nixosConfigurations = {
       Z690 = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        specialArgs = { inherit inputs; } // userArgs;
+        specialArgs = { inherit inputs pkgs-unstable; } // userArgs;
         modules = [
           {
             nixpkgs.overlays = [

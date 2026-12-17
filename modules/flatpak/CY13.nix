@@ -6,6 +6,6 @@
   ];
 
   services.flatpak.packages = [
-    { appId = "at.vintagestory.VintageStory"; origin = "flathub";  }
+    { appId = "com.discordapp.Discord"; origin = "flathub";  }
   ];
 }
