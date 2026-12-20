@@ -46,7 +46,7 @@ in {
 
     # Virtual Machines
     "virt-manager.nix"
-    #"vfio-isolate.nix"
+    "vm-cpu-isolate.nix"
     "looking-glass.nix"
     "nvidia-rebind.nix"
 
