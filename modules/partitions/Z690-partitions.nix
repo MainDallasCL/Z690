@@ -10,10 +10,9 @@
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
-  swapDevices = [{
-    device = "/mnt/EXTRA/swapfile";
-    size = 16*1024; # 16 GiB
-  }];
+  swapDevices = [
+    { device = "/dev/UNI/UNI_SWAP"; }
+  ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

@@ -54,13 +54,6 @@ in {
     "sandboxed-apps"
   ];
 
-  #virtualisation.vfioIsolate = {
-  #  enable = true;
-  #  vmName = "Win10Cracked";
-  #  hostCpus = "12-15";
-    # prepareCommand / releaseCommand: fill in from the vfio-isolate README
-  #};
-
 
   system.stateVersion = "26.05";
 }

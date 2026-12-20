@@ -83,9 +83,11 @@
     userArgs = import ./specialArgs.nix;
     pkgs-unstable = import nixpkgs-unstable {
         system = "x86_64-linux";
-        config.allowUnfree = true;  # Discord is unfree
+        config.allowUnfree = true;
     };
   in {
+    packages.x86_64-linux.lsw-gpu = nixpkgs.legacyPackages.x86_64-linux.callPackage ./modules/lsw-gpu.nix { };
+
     nixosConfigurations = {
       Z690 = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";

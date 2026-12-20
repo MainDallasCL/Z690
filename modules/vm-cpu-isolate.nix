@@ -2,19 +2,20 @@
 
 {
   virtualisation.libvirtd.hooks.qemu."cpu-isolation" = pkgs.writeShellScript "cpu-isolation" ''
-    # Restrict host to emulator/iothread cores (12-15) while the VM runs.
-    # Matches the pinning in the domain XML (vCPUs 0-11, emulator+iothread 12-15).
+    # libvirt qemu hook: $1 = domain name, $2 = operation.
+    # VCPUs use 0-11; emulator and iothreads use 12-15. Keep the host on 12-15 while a VM runs.
+    SYSTEMCTL=${pkgs.systemd}/bin/systemctl
 
-    case "$1/$2" in
+    case "$2" in
       prepare)
-        systemctl set-property --runtime -- system.slice AllowedCPUs=12-15
-        systemctl set-property --runtime -- user.slice   AllowedCPUs=12-15
-        systemctl set-property --runtime -- init.scope   AllowedCPUs=12-15
+        for slice in system.slice user.slice init.scope; do
+          $SYSTEMCTL set-property --runtime -- "$slice" AllowedCPUs=12-15
+        done
         ;;
       release)
-        systemctl set-property --runtime -- system.slice AllowedCPUs=0-15
-        systemctl set-property --runtime -- user.slice   AllowedCPUs=0-15
-        systemctl set-property --runtime -- init.scope   AllowedCPUs=0-15
+        for slice in system.slice user.slice init.scope; do
+          $SYSTEMCTL set-property --runtime -- "$slice" AllowedCPUs=
+        done
         ;;
     esac
   '';
