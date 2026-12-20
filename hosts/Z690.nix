@@ -48,7 +48,7 @@ in {
     "virt-manager.nix"
     #"vfio-isolate.nix"
     "looking-glass.nix"
-    "nvidia-rebind.nix"
+    "vfio-only.nix"
 
     # Sandboxed applications
     "sandboxed-apps"
