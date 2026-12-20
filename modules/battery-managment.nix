@@ -35,8 +35,8 @@
       PLATFORM_PROFILE_ON_BAT = "low-power";
 
       # --- Battery Health ---
-      START_CHARGE_THRESH_BAT0 = 50;
-      STOP_CHARGE_THRESH_BAT0 = 50;
+      START_CHARGE_THRESH_BAT0 = 45;
+      STOP_CHARGE_THRESH_BAT0 = 55;
 
       # --- Boost control ---
       CPU_BOOST_ON_AC = 1;
